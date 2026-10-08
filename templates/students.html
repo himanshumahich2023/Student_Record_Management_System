@@ -1,24 +1,34 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Student Records</title>
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
             font-family: Arial, sans-serif;
             background-color: #f2f2f2;
-            margin: 0;
-            padding: 20px;
+        }
+
+        body {
+            padding: 12px;
         }
 
         .container {
-            width: 98%;
+            width: 100%;
             margin: auto;
             background: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            box-sizing: border-box;
         }
 
         h1 {
@@ -33,7 +43,7 @@
         .top-buttons a {
             display: inline-block;
             padding: 10px 15px;
-            margin-right: 5px;
+            margin: 3px;
             background-color: #007bff;
             color: white;
             text-decoration: none;
@@ -43,98 +53,115 @@
         .search-box {
             display: flex;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .search-box input {
             flex: 1;
+            min-width: 0;
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 5px;
             font-size: 15px;
         }
 
-        .search-box button {
+        .search-box button,
+        .clear-btn {
             padding: 12px 20px;
-            background-color: #28a745;
-            color: white;
             border: none;
             border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
             cursor: pointer;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background-color: #28a745;
         }
 
         .clear-btn {
-            padding: 12px 20px;
             background-color: #6c757d;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
         }
 
-        /* IMPORTANT: Horizontal scrolling */
+        .scroll-message {
+            text-align: center;
+            color: #555;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        /* Table: vertical and horizontal scrolling */
         .table-container {
             width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
+            max-width: 100%;
+            height: 65vh;
+            min-height: 250px;
+            overflow: auto;
             -webkit-overflow-scrolling: touch;
-            touch-action: pan-x;
-            overscroll-behavior-x: contain;
+            overscroll-behavior: contain;
+            touch-action: pan-x pan-y;
             border: 1px solid #ddd;
             border-radius: 5px;
+            position: relative;
         }
 
         table {
             width: max-content;
             min-width: 1900px;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
         }
 
         th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
             background-color: #007bff;
             color: white;
             padding: 10px;
-            border: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
             white-space: nowrap;
         }
 
         td {
             padding: 10px;
-            border: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
             white-space: nowrap;
             text-align: center;
+            background-color: white;
         }
 
-        tr:nth-child(even) {
+        tr:nth-child(even) td {
             background-color: #f8f8f8;
         }
 
-        /* Action column */
         .action-cell {
-            min-width: 150px;
-            padding: 12px;
+            min-width: 160px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-block;
+            color: white;
+            padding: 10px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 3px;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .edit-btn {
-            display: inline-block;
             background-color: #28a745;
-            color: white;
-            padding: 8px 12px;
-            text-decoration: none;
-            border-radius: 4px;
-            margin-right: 5px;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
         }
 
         .delete-btn {
-            display: inline-block;
             background-color: #dc3545;
-            color: white;
-            padding: 8px 12px;
-            text-decoration: none;
-            border-radius: 4px;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
         }
 
         .edit-btn:active,
@@ -142,46 +169,43 @@
             opacity: 0.7;
         }
 
-        /* Scroll hint */
-        .scroll-message {
-            display: none;
-            text-align: center;
-            color: #666;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-
         @media (max-width: 600px) {
-
             body {
-                padding: 10px;
+                padding: 5px;
             }
 
             .container {
-                width: 100%;
-                padding: 10px;
+                padding: 8px;
+            }
+
+            h1 {
+                font-size: 22px;
             }
 
             .search-box {
                 flex-direction: column;
             }
 
+            .search-box input,
             .search-box button,
             .clear-btn {
                 width: 100%;
-                text-align: center;
-                box-sizing: border-box;
+                min-height: 44px;
             }
 
-            .scroll-message {
-                display: block;
+            .top-buttons a {
+                padding: 10px;
+            }
+
+            .table-container {
+                height: 65vh;
+                min-height: 250px;
             }
         }
     </style>
 </head>
 
 <body>
-
 <div class="container">
 
     <h1>Student Records</h1>
@@ -191,48 +215,26 @@
         <a href="/">Back Home</a>
     </div>
 
-
-    <!-- SEARCH -->
-
-    <form method="GET"
-          action="/students"
-          class="search-box">
-
+    <form method="GET" action="/students" class="search-box">
         <input
             type="text"
             name="search"
             value="{{ search }}"
             placeholder="Search by Name, Roll No, Course, Email, Phone, City, Year or Semester">
 
-        <button type="submit">
-            Search
-        </button>
+        <button type="submit">Search</button>
 
-        <a href="/students"
-           class="clear-btn">
-            Clear
-        </a>
-
+        <a href="/students" class="clear-btn">Clear</a>
     </form>
 
-
-    <!-- Mobile scroll message -->
-
     <div class="scroll-message">
-        ← Swipe left/right to see all details and Action buttons →
+        Table ke andar swipe karein: left/right aur up/down.
     </div>
 
-
-    <!-- TABLE -->
-
     <div class="table-container">
-
         <table>
-
             <thead>
-
                 <tr>
-
                     <th>ID</th>
                     <th>Name</th>
                     <th>Father Name</th>
@@ -243,7 +245,6 @@
                     <th>Email</th>
                     <th>Phone</th>
                     <th>City</th>
-
                     <th>Course Fee</th>
                     <th>Last Fee Date</th>
                     <th>Fee Paid Date</th>
@@ -253,87 +254,36 @@
                     <th>Total Payable</th>
                     <th>Fee Paid</th>
                     <th>Remaining Fee</th>
-
                     <th>Action</th>
-
                 </tr>
-
             </thead>
 
-
             <tbody>
-
                 {% for student in students %}
-
                 <tr>
-
                     <td>{{ student.id }}</td>
-
                     <td>{{ student.name }}</td>
-
                     <td>{{ student.father_name }}</td>
-
                     <td>{{ student.roll_no }}</td>
-
                     <td>{{ student.course }}</td>
-
                     <td>{{ student.year }}</td>
-
                     <td>{{ student.semester }}</td>
-
                     <td>{{ student.email }}</td>
-
                     <td>{{ student.phone }}</td>
-
                     <td>{{ student.city }}</td>
 
-
-                    <!-- FEE DETAILS -->
-
-                    <td>
-                        ₹{{ "%.2f"|format(student.course_fee or 0) }}
-                    </td>
-
-                    <td>
-                        {{ student.last_fee_date or "-" }}
-                    </td>
-
-                    <td>
-                        {{ student.fee_paid_date or "-" }}
-                    </td>
-
-                    <td>
-                        {{ student.late_days or 0 }} Days
-                    </td>
-
-                    <td>
-                        ₹{{ "%.2f"|format(student.fine_per_day or 50) }}
-                    </td>
-
-                    <td>
-                        ₹{{ "%.2f"|format(student.total_fine or 0) }}
-                    </td>
-
-                    <td>
-                        ₹{{ "%.2f"|format(student.total_payable or 0) }}
-                    </td>
-
-                    <td>
-                        ₹{{ "%.2f"|format(student.fee_paid or 0) }}
-                    </td>
-
-                    <td>
-                        ₹{{ "%.2f"|format(student.remaining_fee or 0) }}
-                    </td>
-
-
-                    <!-- EDIT / DELETE -->
+                    <td>₹{{ "%.2f"|format(student.course_fee or 0) }}</td>
+                    <td>{{ student.last_fee_date or "-" }}</td>
+                    <td>{{ student.fee_paid_date or "-" }}</td>
+                    <td>{{ student.late_days or 0 }} Days</td>
+                    <td>₹{{ "%.2f"|format(student.fine_per_day if student.fine_per_day is not none else 50) }}</td>
+                    <td>₹{{ "%.2f"|format(student.total_fine or 0) }}</td>
+                    <td>₹{{ "%.2f"|format(student.total_payable or 0) }}</td>
+                    <td>₹{{ "%.2f"|format(student.fee_paid or 0) }}</td>
+                    <td>₹{{ "%.2f"|format(student.remaining_fee or 0) }}</td>
 
                     <td class="action-cell">
-
-                        <a
-                            href="/edit/{{ student.id }}"
-                            class="edit-btn">
+                        <a href="/edit/{{ student.id }}" class="edit-btn">
                             Edit
                         </a>
 
@@ -343,30 +293,17 @@
                             onclick="return confirm('Are you sure you want to delete this student?');">
                             Delete
                         </a>
-
                     </td>
-
                 </tr>
-
                 {% else %}
-
                 <tr>
-
-                    <td colspan="20">
-                        No students found.
-                    </td>
-
+                    <td colspan="20">No students found.</td>
                 </tr>
-
                 {% endfor %}
-
             </tbody>
-
         </table>
-
     </div>
 
 </div>
-
 </body>
 </html>
