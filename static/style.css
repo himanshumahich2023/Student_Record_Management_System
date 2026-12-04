@@ -6,27 +6,24 @@
     --dark: #063f3c;
     --green: #10a878;
     --cream: #f6f3e9;
-    --white: #ffffff;
+    --white: #fff;
     --text: #183b3a;
     --border: #d8e5df;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
     margin: 0 !important;
     padding: 0 !important;
-    font-family: 'Poppins', sans-serif !important;
     background: var(--cream) !important;
     color: var(--text) !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
 }
 
 h1, h2, h3 {
     color: var(--teal) !important;
     font-family: 'Poppins', sans-serif !important;
-    font-weight: 700 !important;
 }
 
 .container, .main-container {
@@ -36,7 +33,7 @@ h1, h2, h3 {
     padding: 28px !important;
     background: var(--white) !important;
     border-radius: 18px !important;
-    box-shadow: 0 8px 28px rgba(6, 63, 60, .10) !important;
+    box-shadow: 0 8px 28px rgba(6,63,60,.10) !important;
 }
 
 label {
@@ -87,13 +84,8 @@ td {
     font-family: 'Poppins', sans-serif !important;
 }
 
-tr:nth-child(even) {
-    background: #f0f8f3 !important;
-}
-
-tr:hover {
-    background: #e2f3e9 !important;
-}
+tr:nth-child(even) { background: #f0f8f3 !important; }
+tr:hover { background: #e2f3e9 !important; }
 
 .home-container {
     min-height: 75vh !important;
@@ -104,10 +96,7 @@ tr:hover {
     text-align: center !important;
 }
 
-.home-container h1 {
-    text-align: center !important;
-    font-size: clamp(28px, 4vw, 44px) !important;
-}
+.home-container h1 { text-align: center !important; }
 
 .home-buttons {
     display: flex !important;
@@ -119,7 +108,6 @@ tr:hover {
 }
 
 .home-buttons a {
-    display: inline-block !important;
     min-width: 180px !important;
     text-align: center !important;
 }
@@ -137,19 +125,15 @@ tr:hover {
     overflow-x: auto !important;
 }
 
-@media(max-width: 700px) {
+@media(max-width:700px) {
     .container, .main-container {
         width: 96% !important;
         padding: 15px !important;
         margin: 12px auto !important;
     }
-
     .home-buttons {
         flex-direction: column !important;
         width: 100% !important;
     }
-
-    .home-buttons a {
-        width: 100% !important;
-    }
+    .home-buttons a { width: 100% !important; }
 }

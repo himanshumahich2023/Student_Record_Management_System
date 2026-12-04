@@ -3,19 +3,103 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Record Management System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=11">
-</head>
-<body>
-    <div class="container home-container">
-        <h1>Student Record Management System</h1>
-        <p>Manage student details and fee records easily.</p>
 
-        <div class="home-buttons">
-            <a class="btn" href="{{ url_for('add_student') }}">Add Student</a>
-            <a class="btn" href="{{ url_for('students') }}">View Students</a>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .home-container {
+            max-width: 900px;
+            margin: 70px auto;
+            padding: 50px 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff, #f1f2ff);
+            border-radius: 22px;
+            box-shadow: 0 10px 35px rgba(53, 71, 121, 0.13);
+        }
+
+        .home-container h1 {
+            color: #354779;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .home-container p {
+            color: #68738d;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .home-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .home-buttons a {
+            display: inline-block;
+            min-width: 160px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-button {
+            background: #5367B1;
+        }
+
+        .view-button {
+            background: #269B78;
+        }
+
+        .home-buttons a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(53, 71, 121, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .home-container {
+                margin: 30px 12px;
+                padding: 35px 18px;
+            }
+
+            .home-container h1 {
+                font-size: 26px;
+            }
+
+            .home-buttons {
+                flex-direction: column;
+            }
+
+            .home-buttons a {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="home-container">
+
+            <h1>Student Record Management System</h1>
+
+            <p>Welcome to Student Record Management System</p>
+
+            <div class="home-buttons">
+                <a href="/add" class="add-button">+ Add Student</a>
+
+                <a href="/students" class="view-button">View Students</a>
+            </div>
+
         </div>
     </div>
+
 </body>
 </html>

@@ -5,80 +5,442 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Edit Student</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=11">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f0edff, #e6f5ff);
+            margin: 0;
+            padding: 20px 12px;
+            color: #263653;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(48, 61, 110, 0.12);
+            border: 1px solid #e9e8fa;
+        }
+
+        h1 {
+            text-align: center;
+            color: #354779;
+            font-size: 29px;
+            margin: 0 0 28px;
+            font-weight: 800;
+        }
+
+        h2 {
+            color: #354779;
+            font-size: 21px;
+            margin: 0 0 22px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+            min-width: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #46577e;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce2f0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fafbff;
+            color: #263653;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #827bd0;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(130, 123, 208, 0.12);
+        }
+
+        .fee-section {
+            margin-top: 15px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f1efff, #edf8ff);
+            border: 1px solid #e0e5f5;
+            border-radius: 15px;
+        }
+
+        .fee-summary {
+            margin-top: 20px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e0e5f5;
+            border-radius: 12px;
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .summary-item {
+            margin-bottom: 15px;
+        }
+
+        .summary-item label {
+            margin-bottom: 7px;
+        }
+
+        .summary-item input {
+            background: #f0f3fa;
+            color: #5367a0;
+            font-weight: 700;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #5367B1, #817bd0);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #304575, #6963b8);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(64, 85, 143, 0.2);
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .links a {
+            display: inline-block;
+            padding: 11px 18px;
+            margin: 5px;
+            background: linear-gradient(135deg, #269B78, #65C6A2);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .links a:last-child {
+            background: linear-gradient(135deg, #5367B1, #78BCE8);
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                margin: 10px auto;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-row,
+            .summary-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .fee-section {
+                padding: 17px;
+            }
+
+            .fee-summary {
+                padding: 14px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
 <div class="container">
+
     <h1>Edit Student</h1>
 
-    <form method="POST" action="{{ url_for('edit_student', id=student.id) }}">
-        <label>Student ID</label>
-        <input type="number" name="id" min="1" value="{{ student.id }}" required>
+    <form method="POST">
 
-        <label>Student Name</label>
-        <input type="text" name="name" value="{{ student.name }}" required>
+        <div class="form-row">
+            <div class="form-group">
+                <label>ID</label>
+                <input type="number"
+                       name="id"
+                       value="{{ student.id }}"
+                       required>
+            </div>
 
-        <label>Father Name</label>
-        <input type="text" name="father_name" value="{{ student.father_name }}" required>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text"
+                       name="name"
+                       value="{{ student.name or '' }}"
+                       required>
+            </div>
+        </div>
 
-        <label>Roll Number</label>
-        <input type="text" name="roll_no" value="{{ student.roll_no }}" required>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Father Name</label>
+                <input type="text"
+                       name="father_name"
+                       value="{{ student.father_name or '' }}"
+                       required>
+            </div>
 
-        <label>Course</label>
-        <input type="text" name="course" value="{{ student.course }}" required>
+            <div class="form-group">
+                <label>Roll No</label>
+                <input type="text"
+                       name="roll_no"
+                       value="{{ student.roll_no or '' }}"
+                       required>
+            </div>
+        </div>
 
-        <label>Year</label>
-        <select name="year" id="year" required>
-            <option value="">Select Year</option>
-            <option value="1st Year" {% if student.year == "1st Year" %}selected{% endif %}>1st Year</option>
-            <option value="2nd Year" {% if student.year == "2nd Year" %}selected{% endif %}>2nd Year</option>
-            <option value="3rd Year" {% if student.year == "3rd Year" %}selected{% endif %}>3rd Year</option>
-            <option value="4th Year" {% if student.year == "4th Year" %}selected{% endif %}>4th Year</option>
-        </select>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Course</label>
+                <input type="text"
+                       name="course"
+                       value="{{ student.course or '' }}"
+                       required>
+            </div>
 
-        <label>Semester</label>
-        <select name="semester" id="semester" required>
-            <option value="{{ student.semester }}">{{ student.semester }}</option>
-        </select>
+            <div class="form-group">
+                <label>Year</label>
+                <select name="year" required>
+                    <option value="">Select Year</option>
 
-        <label>Email</label>
-        <input type="email" name="email" value="{{ student.email }}">
+                    <option value="1st Year"
+                        {% if student.year == "1st Year" %}selected{% endif %}>
+                        1st Year
+                    </option>
 
-        <label>Phone</label>
-        <input type="text" name="phone" value="{{ student.phone }}">
+                    <option value="2nd Year"
+                        {% if student.year == "2nd Year" %}selected{% endif %}>
+                        2nd Year
+                    </option>
 
-        <label>City</label>
-        <input type="text" name="city" value="{{ student.city }}">
+                    <option value="3rd Year"
+                        {% if student.year == "3rd Year" %}selected{% endif %}>
+                        3rd Year
+                    </option>
 
-        <h2>Fee Details</h2>
+                    <option value="4th Year"
+                        {% if student.year == "4th Year" %}selected{% endif %}>
+                        4th Year
+                    </option>
+                </select>
+            </div>
+        </div>
 
-        <label>Course Fee (₹)</label>
-        <input type="number" name="course_fee" min="0" step="0.01"
-               value="{{ student.course_fee or 0 }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Semester</label>
+                <select name="semester" id="semester" required>
+                    <option value="">Select Semester</option>
 
-        <label>Last Fee Date</label>
-        <input type="date" name="last_fee_date"
-               value="{{ student.last_fee_date or '' }}">
+                    <option value="1st Sem"
+                        {% if student.semester == "1st Sem" %}selected{% endif %}>
+                        1st Sem
+                    </option>
 
-        <label>Fee Paid Date</label>
-        <input type="date" name="fee_paid_date"
-               value="{{ student.fee_paid_date or '' }}">
+                    <option value="2nd Sem"
+                        {% if student.semester == "2nd Sem" %}selected{% endif %}>
+                        2nd Sem
+                    </option>
 
-        <label>Fee Paid (₹)</label>
-        <input type="number" name="fee_paid" min="0" step="0.01"
-               value="{{ student.fee_paid or 0 }}">
+                    <option value="3rd Sem"
+                        {% if student.semester == "3rd Sem" %}selected{% endif %}>
+                        3rd Sem
+                    </option>
 
-        <p>Fine Per Day: ₹50</p>
+                    <option value="4th Sem"
+                        {% if student.semester == "4th Sem" %}selected{% endif %}>
+                        4th Sem
+                    </option>
 
-        <button type="submit" class="btn">Update Student</button>
-        <a href="{{ url_for('students') }}" class="btn">Back to Students</a>
+                    <option value="5th Sem"
+                        {% if student.semester == "5th Sem" %}selected{% endif %}>
+                        5th Sem
+                    </option>
+
+                    <option value="6th Sem"
+                        {% if student.semester == "6th Sem" %}selected{% endif %}>
+                        6th Sem
+                    </option>
+
+                    <option value="7th Sem"
+                        {% if student.semester == "7th Sem" %}selected{% endif %}>
+                        7th Sem
+                    </option>
+
+                    <option value="8th Sem"
+                        {% if student.semester == "8th Sem" %}selected{% endif %}>
+                        8th Sem
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email"
+                       name="email"
+                       value="{{ student.email or '' }}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text"
+                       name="phone"
+                       value="{{ student.phone or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text"
+                       name="city"
+                       value="{{ student.city or '' }}">
+            </div>
+        </div>
+
+        <!-- FEE DETAILS -->
+
+        <div class="fee-section">
+
+            <h2>Fee Details</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Course Fee</label>
+                    <input type="number"
+                           name="course_fee"
+                           step="0.01"
+                           min="0"
+                           value="{{ student.course_fee or 0 }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Last Fee Date</label>
+                    <input type="date"
+                           name="last_fee_date"
+                           value="{{ student.last_fee_date or '' }}">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fee Paid Date</label>
+                    <input type="date"
+                           name="fee_paid_date"
+                           value="{{ student.fee_paid_date or '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Fee Paid</label>
+                    <input type="number"
+                           name="fee_paid"
+                           step="0.01"
+                           min="0"
+                           value="{{ student.fee_paid or 0 }}">
+                </div>
+            </div>
+
+            <div class="fee-summary">
+
+                <h2>Fee Calculation</h2>
+
+                <div class="summary-row">
+                    <div class="summary-item">
+                        <label>Late Days</label>
+                        <input type="text" id="late_days_display" readonly>
+                    </div>
+
+                    <div class="summary-item">
+                        <label>Fine Per Day</label>
+                        <input type="text" id="fine_per_day_display" readonly>
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <div class="summary-item">
+                        <label>Total Fine</label>
+                        <input type="text" id="total_fine_display" readonly>
+                    </div>
+
+                    <div class="summary-item">
+                        <label>Total Payable</label>
+                        <input type="text" id="total_payable_display" readonly>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <label>Remaining Fee</label>
+                    <input type="text" id="remaining_fee_display" readonly>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit">Update Student</button>
+
     </form>
+
+    <div class="links">
+        <a href="/students">Back to Students</a>
+        <a href="/">Back Home</a>
+    </div>
+
 </div>
 
 <script>
-const yearSelect = document.getElementById("year");
+
+// YEAR AND SEMESTER VALIDATION
+
+const yearSelect = document.querySelector('[name="year"]');
 const semesterSelect = document.getElementById("semester");
-const currentSemester = {{ student.semester|tojson }};
 
 const semesterOptions = {
     "1st Year": ["1st Sem", "2nd Sem"],
@@ -87,28 +449,79 @@ const semesterOptions = {
     "4th Year": ["7th Sem", "8th Sem"]
 };
 
-function updateSemesters() {
-    const semesters = semesterOptions[yearSelect.value] || [];
-    semesterSelect.innerHTML = '<option value="">Select Semester</option>';
+function validateSemester() {
 
-    semesters.forEach(function (semester) {
-        const option = document.createElement("option");
-        option.value = semester;
-        option.textContent = semester;
+    const year = yearSelect.value;
+    const semester = semesterSelect.value;
 
-        if (semester === currentSemester) {
-            option.selected = true;
-        }
+    if (year && !semesterOptions[year].includes(semester)) {
+        alert("Please select a valid semester according to the selected year.");
+        return false;
+    }
 
-        semesterSelect.appendChild(option);
-    });
+    return true;
 }
 
-yearSelect.addEventListener("change", function () {
-    updateSemesters();
+// FEE CALCULATION
+
+function calculateFee() {
+
+    const courseFee =
+        parseFloat(document.querySelector('[name="course_fee"]').value) || 0;
+
+    const lastFeeDate =
+        document.querySelector('[name="last_fee_date"]').value;
+
+    const feePaidDate =
+        document.querySelector('[name="fee_paid_date"]').value;
+
+    const feePaid =
+        parseFloat(document.querySelector('[name="fee_paid"]').value) || 0;
+
+    const finePerDay = 50;
+
+    let lateDays = 0;
+
+    if (lastFeeDate && feePaidDate) {
+
+        const lastDate = new Date(lastFeeDate + "T00:00:00");
+        const paidDate = new Date(feePaidDate + "T00:00:00");
+
+        const difference = paidDate - lastDate;
+
+        lateDays = Math.max(
+            Math.floor(difference / (1000 * 60 * 60 * 24)),
+            0
+        );
+    }
+
+    const totalFine = lateDays * finePerDay;
+    const totalPayable = courseFee + totalFine;
+    const remainingFee = Math.max(totalPayable - feePaid, 0);
+
+    document.getElementById("late_days_display").value = lateDays;
+    document.getElementById("fine_per_day_display").value = "₹" + finePerDay;
+    document.getElementById("total_fine_display").value = "₹" + totalFine.toFixed(2);
+    document.getElementById("total_payable_display").value = "₹" + totalPayable.toFixed(2);
+    document.getElementById("remaining_fee_display").value = "₹" + remainingFee.toFixed(2);
+}
+
+// EVENT LISTENERS
+
+document.querySelector('[name="course_fee"]').addEventListener("input", calculateFee);
+document.querySelector('[name="last_fee_date"]').addEventListener("change", calculateFee);
+document.querySelector('[name="fee_paid_date"]').addEventListener("change", calculateFee);
+document.querySelector('[name="fee_paid"]').addEventListener("input", calculateFee);
+
+document.querySelector("form").addEventListener("submit", function(event) {
+    if (!validateSemester()) {
+        event.preventDefault();
+    }
 });
 
-updateSemesters();
+calculateFee();
+
 </script>
+
 </body>
 </html>

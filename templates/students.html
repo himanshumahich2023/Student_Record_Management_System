@@ -4,27 +4,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>All Students</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=11">
+    <title>Student Records</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f0edff, #e6f5ff);
+        }
+
+        body {
+            padding: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(48, 61, 110, 0.10);
+        }
+
+        h1 {
+            text-align: center;
+            color: #354779;
+        }
+
+        .top-buttons {
+            margin-bottom: 20px;
+        }
+
+        .top-buttons a {
+            display: inline-block;
+            padding: 11px 16px;
+            margin: 3px;
+            background: linear-gradient(135deg, #5367B1, #78BCE8);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #dce2f0;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-box button,
+        .clear-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: #269B78;
+        }
+
+        .clear-btn {
+            background: #718096;
+        }
+
+        .scroll-message {
+            text-align: center;
+            color: #5367B1;
+            font-size: 13px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        /* TWO-WAY TABLE SCROLL */
+        .table-container {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 70vh;
+            min-height: 300px;
+            overflow-x: scroll;
+            overflow-y: scroll;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-x pan-y;
+            border: 1px solid #dce2f0;
+            border-radius: 8px;
+            position: relative;
+            background: white;
+            scrollbar-width: auto;
+            scrollbar-color: #8B83D7 #EEF0FA;
+        }
+
+        table {
+            width: max-content;
+            min-width: 1900px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: auto;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #354779;
+            color: white;
+            padding: 12px;
+            border-right: 1px solid #dce2f0;
+            border-bottom: 1px solid #dce2f0;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-right: 1px solid #e2e7f2;
+            border-bottom: 1px solid #e2e7f2;
+            white-space: nowrap;
+            text-align: center;
+            background: white;
+        }
+
+        tr:nth-child(even) td {
+            background: #f5f7ff;
+        }
+
+        .action-cell {
+            min-width: 160px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-block;
+            color: white;
+            padding: 10px 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 3px;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .edit-btn {
+            background: #269B78;
+        }
+
+        .delete-btn {
+            background: #D85C70;
+        }
+
+        /* Scrollbar for Chrome, Edge and Safari */
+        .table-container::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #EEF0FA;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #8B83D7;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #5367B1;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                padding: 8px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box button,
+            .clear-btn {
+                width: 100%;
+                min-height: 44px;
+            }
+
+            .top-buttons a {
+                padding: 10px;
+            }
+
+            .table-container {
+                height: 70vh;
+                min-height: 300px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
 <div class="container">
+
     <h1>Student Records</h1>
 
-    <div class="home-buttons">
-        <a class="btn" href="{{ url_for('add_student') }}">Add Student</a>
-        <a class="btn" href="{{ url_for('home') }}">Home</a>
+    <div class="top-buttons">
+        <a href="/add">Add New Student</a>
+        <a href="/">Back Home</a>
     </div>
 
-    <form method="GET" action="{{ url_for('students') }}">
-        <input type="text" name="search"
-               placeholder="Search by ID, name, roll no, course..."
-               value="{{ search }}">
-        <button type="submit" class="btn">Search</button>
-        <a href="{{ url_for('students') }}" class="btn">Clear</a>
+    <form method="GET" action="/students" class="search-box">
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search by Name, Roll No, Course, Email, Phone, City, Year or Semester">
+
+        <button type="submit">Search</button>
+
+        <a href="/students" class="clear-btn">Clear</a>
     </form>
 
+    <div class="scroll-message">
+        Table ke andar swipe karein: left/right aur up/down.
+    </div>
+
     <div class="table-container">
+
         <table>
             <thead>
                 <tr>
@@ -42,7 +277,7 @@
                     <th>Last Fee Date</th>
                     <th>Fee Paid Date</th>
                     <th>Late Days</th>
-                    <th>Fine Per Day</th>
+                    <th>Fine / Day</th>
                     <th>Total Fine</th>
                     <th>Total Payable</th>
                     <th>Fee Paid</th>
@@ -64,32 +299,40 @@
                     <td>{{ student.email }}</td>
                     <td>{{ student.phone }}</td>
                     <td>{{ student.city }}</td>
+
                     <td>₹{{ "%.2f"|format(student.course_fee or 0) }}</td>
-                    <td>{{ student.last_fee_date }}</td>
-                    <td>{{ student.fee_paid_date }}</td>
-                    <td>{{ student.late_days }}</td>
-                    <td>₹{{ "%.2f"|format(student.fine_per_day or 0) }}</td>
+                    <td>{{ student.last_fee_date or "-" }}</td>
+                    <td>{{ student.fee_paid_date or "-" }}</td>
+                    <td>{{ student.late_days or 0 }} Days</td>
+                    <td>₹{{ "%.2f"|format(student.fine_per_day if student.fine_per_day is not none else 50) }}</td>
                     <td>₹{{ "%.2f"|format(student.total_fine or 0) }}</td>
                     <td>₹{{ "%.2f"|format(student.total_payable or 0) }}</td>
                     <td>₹{{ "%.2f"|format(student.fee_paid or 0) }}</td>
                     <td>₹{{ "%.2f"|format(student.remaining_fee or 0) }}</td>
-                    <td>
-                        <a class="btn" href="{{ url_for('edit_student', id=student.id) }}">Edit</a>
-                        <a class="btn"
-                           href="{{ url_for('delete_student', id=student.id) }}"
-                           onclick="return confirm('Are you sure you want to delete this student?')">
-                           Delete
+
+                    <td class="action-cell">
+                        <a href="/edit/{{ student.id }}" class="edit-btn">Edit</a>
+
+                        <a
+                            href="/delete/{{ student.id }}"
+                            class="delete-btn"
+                            onclick="return confirm('Are you sure you want to delete this student?');">
+                            Delete
                         </a>
                     </td>
                 </tr>
+
                 {% else %}
                 <tr>
-                    <td colspan="20">No student records found.</td>
+                    <td colspan="20">No students found.</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
+
     </div>
+
 </div>
+
 </body>
 </html>
