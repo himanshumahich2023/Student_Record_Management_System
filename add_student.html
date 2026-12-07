@@ -1,17 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Add Student</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
 </head>
 <body>
 
 <div class="container">
-    <h1>Add New Student</h1>
+    <h1>Add Student</h1>
 
-    <form method="POST" action="{{ url_for('add_student') }}">
+    <form method="POST">
 
         <label>Name</label>
         <input type="text" name="name" required>
@@ -48,6 +49,8 @@
         <label>City</label>
         <input type="text" name="city">
 
+        <h2>Fee Details</h2>
+
         <label>Course Fee</label>
         <input type="number" name="course_fee" step="0.01" min="0" value="0">
 
@@ -65,30 +68,35 @@
 
     <div class="links">
         <a class="btn" href="{{ url_for('students') }}">View Students</a>
-        <a class="btn" href="{{ url_for('index') }}">Home</a>
+        <a class="btn" href="{{ url_for('index') }}">Back Home</a>
     </div>
 </div>
 
 <script>
-const yearSelect = document.getElementById("year");
-const semesterSelect = document.getElementById("semester");
+document.addEventListener("DOMContentLoaded", function () {
+    const year = document.getElementById("year");
+    const semester = document.getElementById("semester");
 
-const semesterOptions = {
-    "1st Year": ["1st Sem", "2nd Sem"],
-    "2nd Year": ["3rd Sem", "4th Sem"],
-    "3rd Year": ["5th Sem", "6th Sem"],
-    "4th Year": ["7th Sem", "8th Sem"]
-};
+    const mapping = {
+        "1st Year": ["1st Sem", "2nd Sem"],
+        "2nd Year": ["3rd Sem", "4th Sem"],
+        "3rd Year": ["5th Sem", "6th Sem"],
+        "4th Year": ["7th Sem", "8th Sem"]
+    };
 
-yearSelect.addEventListener("change", function () {
-    semesterSelect.innerHTML = '<option value="">Select Semester</option>';
+    function updateSemester() {
+        semester.innerHTML = '<option value="">Select Semester</option>';
 
-    (semesterOptions[yearSelect.value] || []).forEach(function (sem) {
-        const option = document.createElement("option");
-        option.value = sem;
-        option.textContent = sem;
-        semesterSelect.appendChild(option);
-    });
+        (mapping[year.value] || []).forEach(function (item) {
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = item;
+            semester.appendChild(option);
+        });
+    }
+
+    year.addEventListener("change", updateSemester);
+    updateSemester();
 });
 </script>
 
