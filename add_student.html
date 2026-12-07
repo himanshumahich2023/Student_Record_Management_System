@@ -1,39 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Add New Student</h1>
+
+    <form method="POST" action="{{ url_for('add_student') }}">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Father Name</label>
+        <input type="text" name="father_name" required>
+
+        <label>Roll No</label>
+        <input type="text" name="roll_no" required>
+
+        <label>Course</label>
+        <input type="text" name="course" required>
+
+        <label>Year</label>
+        <select name="year" id="year" required>
+            <option value="">Select Year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+        </select>
+
+        <label>Semester</label>
+        <select name="semester" id="semester" required>
+            <option value="">Select Semester</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" name="email">
+
+        <label>Phone</label>
+        <input type="text" name="phone">
+
+        <label>City</label>
+        <input type="text" name="city">
+
+        <label>Course Fee</label>
+        <input type="number" name="course_fee" step="0.01" min="0" value="0">
+
+        <label>Last Fee Date</label>
+        <input type="date" name="last_fee_date">
+
+        <label>Fee Paid Date</label>
+        <input type="date" name="fee_paid_date">
+
+        <label>Fee Paid</label>
+        <input type="number" name="fee_paid" step="0.01" min="0" value="0">
+
+        <button type="submit">Save Student</button>
+    </form>
+
+    <div class="links">
+        <a class="btn" href="{{ url_for('students') }}">View Students</a>
+        <a class="btn" href="{{ url_for('index') }}">Home</a>
+    </div>
+</div>
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const yearSelect = document.getElementById("year");
-    const semesterSelect = document.getElementById("semester");
+const yearSelect = document.getElementById("year");
+const semesterSelect = document.getElementById("semester");
 
-    if (!yearSelect || !semesterSelect) return;
+const semesterOptions = {
+    "1st Year": ["1st Sem", "2nd Sem"],
+    "2nd Year": ["3rd Sem", "4th Sem"],
+    "3rd Year": ["5th Sem", "6th Sem"],
+    "4th Year": ["7th Sem", "8th Sem"]
+};
 
-    const semesterOptions = {
-        "1": ["1", "2"],
-        "2": ["3", "4"],
-        "3": ["5", "6"],
-        "4": ["7", "8"]
-    };
+yearSelect.addEventListener("change", function () {
+    semesterSelect.innerHTML = '<option value="">Select Semester</option>';
 
-    function updateSemesters() {
-        const selectedYear = yearSelect.value;
-        const previousSemester = semesterSelect.value;
-
-        semesterSelect.innerHTML = '<option value="">Select Semester</option>';
-
-        (semesterOptions[selectedYear] || []).forEach(function (semester) {
-            const option = document.createElement("option");
-            option.value = semester;
-            option.textContent = semester + (semester === "1" ? "st" :
-                semester === "2" ? "nd" :
-                semester === "3" ? "rd" : "th") + " Semester";
-
-            if (semester === previousSemester) {
-                option.selected = true;
-            }
-
-            semesterSelect.appendChild(option);
-        });
-    }
-
-    yearSelect.addEventListener("change", updateSemesters);
-    updateSemesters();
+    (semesterOptions[yearSelect.value] || []).forEach(function (sem) {
+        const option = document.createElement("option");
+        option.value = sem;
+        option.textContent = sem;
+        semesterSelect.appendChild(option);
+    });
 });
 </script>
+
+</body>
+</html>
