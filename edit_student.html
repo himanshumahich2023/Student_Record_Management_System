@@ -1,285 +1,126 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Edit Student</title>
-
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #fffaf0;
-            margin: 0;
-            padding: 20px;
-            color: #183b3a;
-        }
-
-        .container {
-            width: 95%;
-            max-width: 800px;
-            margin: 30px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 8px 25px rgba(6, 78, 75, 0.12);
-        }
-
-        h1 {
-            text-align: center;
-            color: #064e4b;
-        }
-
-        label {
-            display: block;
-            margin-top: 14px;
-            font-weight: bold;
-            color: #064e4b;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 11px;
-            margin-top: 6px;
-            border: 1px solid #d9e7df;
-            border-radius: 7px;
-            background: #fffefa;
-            color: #183b3a;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: #10b981;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 22px;
-            background: #064e4b;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #10b981;
-            color: #033b39;
-        }
-
-        .links {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .links a {
-            display: inline-block;
-            padding: 10px 18px;
-            margin: 5px;
-            background: #064e4b;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-        }
-
-        .links a:hover {
-            background: #10b981;
-            color: #033b39;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                width: 100%;
-                padding: 20px;
-                margin: 5px auto;
-            }
-        }
-    </style>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <div class="container">
-
     <h1>Edit Student</h1>
 
     <form method="POST">
 
         <label>ID</label>
-        <input type="number" name="id"
-               value="{{ student.id }}" required>
+        <input type="number" name="id" value="{{ student.id }}" required>
 
         <label>Name</label>
-        <input type="text" name="name"
-               value="{{ student.name or '' }}" required>
+        <input type="text" name="name" value="{{ student.name or '' }}" required>
 
         <label>Father Name</label>
-        <input type="text" name="father_name"
-               value="{{ student.father_name or '' }}" required>
+        <input type="text" name="father_name" value="{{ student.father_name or '' }}" required>
 
         <label>Roll No</label>
-        <input type="text" name="roll_no"
-               value="{{ student.roll_no or '' }}" required>
+        <input type="text" name="roll_no" value="{{ student.roll_no or '' }}" required>
 
         <label>Course</label>
-        <input type="text" name="course"
-               value="{{ student.course or '' }}" required>
+        <input type="text" name="course" value="{{ student.course or '' }}" required>
 
         <label>Year</label>
         <select name="year" id="year" required>
             <option value="">Select Year</option>
-
-            <option value="1st Year"
-                {% if student.year == "1st Year" %}selected{% endif %}>
-                1st Year
-            </option>
-
-            <option value="2nd Year"
-                {% if student.year == "2nd Year" %}selected{% endif %}>
-                2nd Year
-            </option>
-
-            <option value="3rd Year"
-                {% if student.year == "3rd Year" %}selected{% endif %}>
-                3rd Year
-            </option>
-
-            <option value="4th Year"
-                {% if student.year == "4th Year" %}selected{% endif %}>
-                4th Year
-            </option>
+            <option value="1st Year" {% if student.year == "1st Year" %}selected{% endif %}>1st Year</option>
+            <option value="2nd Year" {% if student.year == "2nd Year" %}selected{% endif %}>2nd Year</option>
+            <option value="3rd Year" {% if student.year == "3rd Year" %}selected{% endif %}>3rd Year</option>
+            <option value="4th Year" {% if student.year == "4th Year" %}selected{% endif %}>4th Year</option>
         </select>
 
         <label>Semester</label>
         <select name="semester" id="semester" required>
             <option value="">Select Semester</option>
-
-            <option value="1st Sem"
-                {% if student.semester == "1st Sem" %}selected{% endif %}>
-                1st Sem
-            </option>
-
-            <option value="2nd Sem"
-                {% if student.semester == "2nd Sem" %}selected{% endif %}>
-                2nd Sem
-            </option>
-
-            <option value="3rd Sem"
-                {% if student.semester == "3rd Sem" %}selected{% endif %}>
-                3rd Sem
-            </option>
-
-            <option value="4th Sem"
-                {% if student.semester == "4th Sem" %}selected{% endif %}>
-                4th Sem
-            </option>
-
-            <option value="5th Sem"
-                {% if student.semester == "5th Sem" %}selected{% endif %}>
-                5th Sem
-            </option>
-
-            <option value="6th Sem"
-                {% if student.semester == "6th Sem" %}selected{% endif %}>
-                6th Sem
-            </option>
-
-            <option value="7th Sem"
-                {% if student.semester == "7th Sem" %}selected{% endif %}>
-                7th Sem
-            </option>
-
-            <option value="8th Sem"
-                {% if student.semester == "8th Sem" %}selected{% endif %}>
-                8th Sem
-            </option>
+            <option value="1st Sem" {% if student.semester == "1st Sem" %}selected{% endif %}>1st Sem</option>
+            <option value="2nd Sem" {% if student.semester == "2nd Sem" %}selected{% endif %}>2nd Sem</option>
+            <option value="3rd Sem" {% if student.semester == "3rd Sem" %}selected{% endif %}>3rd Sem</option>
+            <option value="4th Sem" {% if student.semester == "4th Sem" %}selected{% endif %}>4th Sem</option>
+            <option value="5th Sem" {% if student.semester == "5th Sem" %}selected{% endif %}>5th Sem</option>
+            <option value="6th Sem" {% if student.semester == "6th Sem" %}selected{% endif %}>6th Sem</option>
+            <option value="7th Sem" {% if student.semester == "7th Sem" %}selected{% endif %}>7th Sem</option>
+            <option value="8th Sem" {% if student.semester == "8th Sem" %}selected{% endif %}>8th Sem</option>
         </select>
 
         <label>Email</label>
-        <input type="email" name="email"
-               value="{{ student.email or '' }}">
+        <input type="email" name="email" value="{{ student.email or '' }}">
 
         <label>Phone</label>
-        <input type="text" name="phone"
-               value="{{ student.phone or '' }}">
+        <input type="text" name="phone" value="{{ student.phone or '' }}">
 
         <label>City</label>
-        <input type="text" name="city"
-               value="{{ student.city or '' }}">
+        <input type="text" name="city" value="{{ student.city or '' }}">
 
         <label>Course Fee</label>
-        <input type="number" name="course_fee"
-               step="0.01" min="0"
-               value="{{ student.course_fee or 0 }}">
+        <input type="number" name="course_fee" step="0.01" min="0" value="{{ student.course_fee or 0 }}">
 
         <label>Last Fee Date</label>
-        <input type="date" name="last_fee_date"
-               value="{{ student.last_fee_date or '' }}">
+        <input type="date" name="last_fee_date" value="{{ student.last_fee_date or '' }}">
 
         <label>Fee Paid Date</label>
-        <input type="date" name="fee_paid_date"
-               value="{{ student.fee_paid_date or '' }}">
+        <input type="date" name="fee_paid_date" value="{{ student.fee_paid_date or '' }}">
 
         <label>Fee Paid</label>
-        <input type="number" name="fee_paid"
-               step="0.01" min="0"
-               value="{{ student.fee_paid or 0 }}">
+        <input type="number" name="fee_paid" step="0.01" min="0" value="{{ student.fee_paid or 0 }}">
 
         <button type="submit">Update Student</button>
-
     </form>
 
     <div class="links">
-        <a href="/students">Back to Students</a>
-        <a href="/">Back Home</a>
+        <a class="btn" href="{{ url_for('students') }}">Back to Students</a>
+        <a class="btn" href="{{ url_for('index') }}">Home</a>
     </div>
-
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const yearSelect = document.getElementById("year");
-    const semesterSelect = document.getElementById("semester");
+const yearSelect = document.getElementById("year");
+const semesterSelect = document.getElementById("semester");
 
-    const semesterOptions = {
-        "1st Year": ["1st Sem", "2nd Sem"],
-        "2nd Year": ["3rd Sem", "4th Sem"],
-        "3rd Year": ["5th Sem", "6th Sem"],
-        "4th Year": ["7th Sem", "8th Sem"]
-    };
+const semesterOptions = {
+    "1st Year": ["1st Sem", "2nd Sem"],
+    "2nd Year": ["3rd Sem", "4th Sem"],
+    "3rd Year": ["5th Sem", "6th Sem"],
+    "4th Year": ["7th Sem", "8th Sem"]
+};
 
-    function updateSemesters() {
-        const previousSemester = semesterSelect.value;
-        const selectedYear = yearSelect.value;
+const savedSemester = semesterSelect.value;
 
-        semesterSelect.innerHTML =
-            '<option value="">Select Semester</option>';
+function updateSemesters() {
+    const selectedYear = yearSelect.value;
+    semesterSelect.innerHTML = '<option value="">Select Semester</option>';
 
-        (semesterOptions[selectedYear] || []).forEach(function (semester) {
-            const option = document.createElement("option");
-            option.value = semester;
-            option.textContent = semester;
-            semesterSelect.appendChild(option);
-        });
+    (semesterOptions[selectedYear] || []).forEach(function (sem) {
+        const option = document.createElement("option");
+        option.value = sem;
+        option.textContent = sem;
+        semesterSelect.appendChild(option);
+    });
 
-        if (
-            semesterOptions[selectedYear] &&
-            semesterOptions[selectedYear].includes(previousSemester)
-        ) {
-            semesterSelect.value = previousSemester;
-        }
+    if ((semesterOptions[selectedYear] || []).includes(savedSemester)) {
+        semesterSelect.value = savedSemester;
     }
+}
 
-    yearSelect.addEventListener("change", updateSemesters);
-    updateSemesters();
+yearSelect.addEventListener("change", function () {
+    semesterSelect.innerHTML = '<option value="">Select Semester</option>';
+
+    (semesterOptions[yearSelect.value] || []).forEach(function (sem) {
+        const option = document.createElement("option");
+        option.value = sem;
+        option.textContent = sem;
+        semesterSelect.appendChild(option);
+    });
 });
+
+updateSemesters();
 </script>
 
 </body>
